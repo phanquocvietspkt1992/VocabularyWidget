@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { deviceAvailability, mergeDeploymentHistory, nextBuildNumber, parseLegacyDeployment } from "./server.mjs";
+import { deviceAvailability, legacyEvidenceWarning, mergeDeploymentHistory, nextBuildNumber, parseLegacyDeployment } from "./server.mjs";
 
 test("same-day deployment increments only the last successful counter", () => {
   assert.equal(nextBuildNumber("2026.11.15", { date: "2026.11.15", buildNumber: 1 }), 2);
@@ -18,14 +18,21 @@ test("legacy successful deployment requires and extracts its evidence directory"
   assert.equal(parseLegacyDeployment("No deployment recorded."), null);
 });
 
-test("device selection requires the listed physical device to be connected", () => {
+test("purged legacy logs produce a warning instead of blocking counter selection", () => {
+  assert.match(legacyEvidenceWarning(["/private/tmp/build/xcodebuild.log"]), /previously recorded successful deployment/);
+  assert.equal(legacyEvidenceWarning([]), null);
+});
+
+test("device selection accepts connected or available paired physical devices", () => {
   const output = "PQV IPhone 00008150-000215C11E12401C (UDID)\n connected iPhone 17 Pro Max physical";
   assert.deepEqual(deviceAvailability(output, "00008150-000215C11E12401C"), {
     found: true,
-    connected: true,
+    ready: true,
     physical: true,
     detail: "PQV IPhone 00008150-000215C11E12401C (UDID)  connected iPhone 17 Pro Max physical",
   });
+  assert.equal(deviceAvailability("PQV IPhone 00008150-000215C11E12401C (UDID) available (paired) iPhone 17 Pro Max physical", "00008150-000215C11E12401C").ready, true);
+  assert.equal(deviceAvailability("PQV IPhone 00008150-000215C11E12401C unavailable iPhone 17 Pro Max physical", "00008150-000215C11E12401C").ready, false);
   assert.equal(deviceAvailability(output, "00000000-0000000000000000").found, false);
 });
 

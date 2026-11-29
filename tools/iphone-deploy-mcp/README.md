@@ -16,7 +16,7 @@ From this directory, run `npm install`, then reload the VS Code window. `.vscode
 
 Run the tools in order: preflight, build, install, launch. Pass the returned build ID and the selected physical device UDID to install and launch. A successful launch, not merely a successful build or install, advances the counter.
 
-Builds and complete logs are kept under `/private/tmp/VocabularyWidgetBuilds`. The per-Mac deployment ledger is stored under `~/Library/Application Support/VocabularyWidget/iphone-deploy-mcp/deployments.json`. On first use, the server seeds its history from the latest successful deployment note in the skill and requires its recorded build, install, and launch logs to exist. If history or evidence is ambiguous, it stops instead of guessing.
+Builds and complete logs are kept under `/private/tmp/VocabularyWidgetBuilds`. The per-Mac deployment ledger is stored under `~/Library/Application Support/VocabularyWidget/iphone-deploy-mcp/deployments.json`. On first use, the server seeds its history from the latest successful deployment note in the skill. If temporary logs for a recorded successful deployment have been cleaned up, preflight and status report a warning and use the dated success record; malformed or ambiguous deployment history still stops instead of guessing.
 
 The server exposes only fixed VocabularyWidget actions; it does not accept arbitrary shell commands, identifiers, teams, signing options, or filesystem paths.
 

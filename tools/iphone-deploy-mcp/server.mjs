@@ -130,7 +130,7 @@ export function deviceAvailability(output, udid) {
   const detail = lines.slice(index, index + 3).join(" ").trim();
   return {
     found: true,
-    connected: /\bconnected\b/i.test(detail),
+    ready: /\bconnected\b|\bavailable\s*\(paired\)/i.test(detail),
     physical: /\bphysical\b/i.test(detail),
     detail,
   };
@@ -216,22 +216,30 @@ async function inspectPreflight() {
     deviceError: deviceResult.exitCode === 0 ? null : deviceResult.stderr || deviceResult.error,
     worktreeChanges: git.stdout.trim() ? git.stdout.trim().split(/\r?\n/) : [],
     lastSuccessfulDeployment: lastDeployment,
+    deploymentEvidenceWarnings: history.evidenceWarnings,
     nextVersion: { marketingVersion: date.date, buildNumber },
     buildRoot: BUILD_ROOT,
     statePath: LEDGER_PATH,
   };
 }
 
-async function ensureLegacyEvidence(deployment) {
-  if (!deployment || deployment.source !== "skill-history") return;
+async function missingLegacyEvidence(deployment) {
+  if (!deployment || deployment.source !== "skill-history") return [];
   const required = ["xcodebuild.log", "install.log", "launch.log"];
+  const missing = [];
   for (const filename of required) {
     try {
       await access(path.join(deployment.evidenceDirectory, filename));
     } catch {
-      throw new Error(`Deployment history is present but its evidence is missing: ${path.join(deployment.evidenceDirectory, filename)}`);
+      missing.push(path.join(deployment.evidenceDirectory, filename));
     }
   }
+  return missing;
+}
+
+export function legacyEvidenceWarning(missingFiles) {
+  if (missingFiles.length === 0) return null;
+  return `Archived logs for a previously recorded successful deployment are unavailable: ${missingFiles.join(", ")}. Counter selection uses the dated success record in the deployment skill.`;
 }
 
 function dateOrder(value) {
@@ -251,6 +259,7 @@ export function mergeDeploymentHistory(deployments, legacy) {
 
 async function deploymentHistory() {
   let deployments = [];
+  const evidenceWarnings = [];
   try {
     const stored = JSON.parse(await readFile(LEDGER_PATH, "utf8"));
     if (!Array.isArray(stored.deployments)) throw new Error("Deployment ledger has no deployments array.");
@@ -267,7 +276,8 @@ async function deploymentHistory() {
   const skillText = await readFile(SKILL_PATH, "utf8");
   const legacy = parseLegacyDeployment(skillText);
   if (legacy) {
-    await ensureLegacyEvidence(legacy);
+    const warning = legacyEvidenceWarning(await missingLegacyEvidence(legacy));
+    if (warning) evidenceWarnings.push(warning);
     deployments = mergeDeploymentHistory(deployments, legacy);
   } else if (deployments.length === 0) {
     throw new Error("No successful deployment evidence is recorded; refusing to guess the next build number.");
@@ -289,7 +299,7 @@ async function deploymentHistory() {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  return { deployments: mergeDeploymentHistory(deployments, null) };
+  return { deployments: mergeDeploymentHistory(deployments, null), evidenceWarnings };
 }
 
 async function saveManifest(buildDirectory, manifest) {
@@ -417,7 +427,7 @@ async function requireConnectedPhysicalDevice(udid) {
   const listing = await deviceList();
   if (listing.exitCode !== 0) throw new Error(`Could not list devices: ${listing.stderr || listing.error}`);
   const availability = deviceAvailability(listing.stdout, udid);
-  if (!availability.found || !availability.connected || !availability.physical) {
+  if (!availability.found || !availability.ready || !availability.physical) {
     throw new Error(`Target must be a connected physical iPhone. devicectl reported: ${availability.detail}\n${listing.stdout.trim()}`);
   }
   return availability;
@@ -497,6 +507,7 @@ async function status() {
     today: date,
     lastSuccessfulDeployment: lastDeployment,
     nextVersion: { marketingVersion: date.date, buildNumber: nextBuildNumber(date.date, lastDeployment) },
+    deploymentEvidenceWarnings: history.evidenceWarnings,
     ledgerPath: LEDGER_PATH,
     buildRoot: BUILD_ROOT,
   };

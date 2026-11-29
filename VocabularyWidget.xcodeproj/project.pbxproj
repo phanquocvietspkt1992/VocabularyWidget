@@ -7,9 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000040 /* SentenceGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000040; };
-		A10000000000000000000041 /* SentenceAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000041; };
-		A10000000000000000000042 /* SentenceStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000042; };
 		A10000000000000000000001 /* App/VocabularyWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* App/VocabularyWidgetApp.swift */; };
 		A10000000000000000000002 /* App/TopicPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* App/TopicPickerView.swift */; };
 		A10000000000000000000003 /* Shared/VocabularyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* Shared/VocabularyData.swift */; };
@@ -20,19 +17,22 @@
 		A10000000000000000000008 /* VocabularyWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* VocabularyWidgetExtension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A10000000000000000000009 /* Shared/PronunciationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* Shared/PronunciationIntent.swift */; };
 		A1000000000000000000000A /* Shared/PronunciationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* Shared/PronunciationIntent.swift */; };
-		A10000000000000000000020 /* VocabularySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010; };
-		A10000000000000000000021 /* VocabularySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010; };
-		A10000000000000000000022 /* VocabularyExtraExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011; };
-		A10000000000000000000023 /* VocabularyExtraExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011; };
-		A10000000000000000000024 /* VocabularyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012; };
-		A10000000000000000000025 /* VocabularyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012; };
-		A10000000000000000000030 /* VocabularyScheduleSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000020; };
-		A10000000000000000000031 /* VocabularyLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021; };
-		A10000000000000000000032 /* VocabularyLearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000022; };
-		A10000000000000000000033 /* VocabularyWordDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023; };
-		A10000000000000000000034 /* VocabularyWordDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023; };
-		A10000000000000000000035 /* VocabularyWordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024; };
-		A10000000000000000000036 /* VocabularyLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021; };
+		A10000000000000000000020 /* Shared/VocabularySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* Shared/VocabularySchedule.swift */; };
+		A10000000000000000000021 /* Shared/VocabularySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* Shared/VocabularySchedule.swift */; };
+		A10000000000000000000022 /* Shared/VocabularyExtraExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* Shared/VocabularyExtraExamples.swift */; };
+		A10000000000000000000023 /* Shared/VocabularyExtraExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* Shared/VocabularyExtraExamples.swift */; };
+		A10000000000000000000024 /* Shared/VocabularyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* Shared/VocabularyNotifications.swift */; };
+		A10000000000000000000025 /* Shared/VocabularyNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* Shared/VocabularyNotifications.swift */; };
+		A10000000000000000000030 /* App/VocabularyScheduleSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000020 /* App/VocabularyScheduleSettingsView.swift */; };
+		A10000000000000000000031 /* Shared/VocabularyLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* Shared/VocabularyLearningStore.swift */; };
+		A10000000000000000000032 /* App/VocabularyLearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000022 /* App/VocabularyLearningView.swift */; };
+		A10000000000000000000033 /* Shared/VocabularyWordDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023 /* Shared/VocabularyWordDetail.swift */; };
+		A10000000000000000000034 /* Shared/VocabularyWordDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023 /* Shared/VocabularyWordDetail.swift */; };
+		A10000000000000000000035 /* App/VocabularyWordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024 /* App/VocabularyWordDetailView.swift */; };
+		A10000000000000000000036 /* Shared/VocabularyLearningStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* Shared/VocabularyLearningStore.swift */; };
+		A10000000000000000000040 /* App/SentenceGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000040 /* App/SentenceGame.swift */; };
+		A10000000000000000000041 /* App/SentenceAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000041 /* App/SentenceAudio.swift */; };
+		A10000000000000000000042 /* App/SentenceStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000042 /* App/SentenceStudioView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,9 +60,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A20000000000000000000040 /* SentenceGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceGame.swift; sourceTree = "<group>"; };
-		A20000000000000000000041 /* SentenceAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceAudio.swift; sourceTree = "<group>"; };
-		A20000000000000000000042 /* SentenceStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceStudioView.swift; sourceTree = "<group>"; };
 		A20000000000000000000001 /* App/VocabularyWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyWidgetApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* App/TopicPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/TopicPickerView.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* Shared/VocabularyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyData.swift; sourceTree = "<group>"; };
@@ -74,14 +71,17 @@
 		A20000000000000000000009 /* VocabularyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VocabularyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000000A /* VocabularyWidgetApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VocabularyWidgetApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000000B /* Shared/PronunciationIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/PronunciationIntent.swift; sourceTree = "<group>"; };
-		A20000000000000000000010 /* VocabularySchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularySchedule.swift; sourceTree = "<group>"; };
-		A20000000000000000000011 /* VocabularyExtraExamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyExtraExamples.swift; sourceTree = "<group>"; };
-		A20000000000000000000012 /* VocabularyNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyNotifications.swift; sourceTree = "<group>"; };
-		A20000000000000000000020 /* VocabularyScheduleSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyScheduleSettingsView.swift; sourceTree = "<group>"; };
-		A20000000000000000000021 /* VocabularyLearningStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyLearningStore.swift; sourceTree = "<group>"; };
-		A20000000000000000000022 /* VocabularyLearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyLearningView.swift; sourceTree = "<group>"; };
-		A20000000000000000000023 /* VocabularyWordDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyWordDetail.swift; sourceTree = "<group>"; };
-		A20000000000000000000024 /* VocabularyWordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyWordDetailView.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* Shared/VocabularySchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularySchedule.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* Shared/VocabularyExtraExamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyExtraExamples.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* Shared/VocabularyNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyNotifications.swift; sourceTree = "<group>"; };
+		A20000000000000000000020 /* App/VocabularyScheduleSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyScheduleSettingsView.swift; sourceTree = "<group>"; };
+		A20000000000000000000021 /* Shared/VocabularyLearningStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyLearningStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000022 /* App/VocabularyLearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyLearningView.swift; sourceTree = "<group>"; };
+		A20000000000000000000023 /* Shared/VocabularyWordDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VocabularyWordDetail.swift; sourceTree = "<group>"; };
+		A20000000000000000000024 /* App/VocabularyWordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyWordDetailView.swift; sourceTree = "<group>"; };
+		A20000000000000000000040 /* App/SentenceGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceGame.swift; sourceTree = "<group>"; };
+		A20000000000000000000041 /* App/SentenceAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceAudio.swift; sourceTree = "<group>"; };
+		A20000000000000000000042 /* App/SentenceStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SentenceStudioView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,14 +115,14 @@
 		A80000000000000000000002 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				A20000000000000000000040 /* SentenceGame.swift */,
-				A20000000000000000000041 /* SentenceAudio.swift */,
-				A20000000000000000000042 /* SentenceStudioView.swift */,
+				A20000000000000000000040 /* App/SentenceGame.swift */,
+				A20000000000000000000041 /* App/SentenceAudio.swift */,
+				A20000000000000000000042 /* App/SentenceStudioView.swift */,
 				A20000000000000000000001 /* App/VocabularyWidgetApp.swift */,
 				A20000000000000000000002 /* App/TopicPickerView.swift */,
-				A20000000000000000000020 /* VocabularyScheduleSettingsView.swift */,
-				A20000000000000000000022 /* VocabularyLearningView.swift */,
-				A20000000000000000000024 /* VocabularyWordDetailView.swift */,
+				A20000000000000000000020 /* App/VocabularyScheduleSettingsView.swift */,
+				A20000000000000000000022 /* App/VocabularyLearningView.swift */,
+				A20000000000000000000024 /* App/VocabularyWordDetailView.swift */,
 				A20000000000000000000006 /* App/VocabularyWidget.entitlements */,
 			);
 			name = App;
@@ -133,12 +133,12 @@
 			children = (
 				A20000000000000000000003 /* Shared/VocabularyData.swift */,
 				A20000000000000000000004 /* Shared/WidgetProgressStore.swift */,
-				A20000000000000000000021 /* VocabularyLearningStore.swift */,
-				A20000000000000000000023 /* VocabularyWordDetail.swift */,
+				A20000000000000000000021 /* Shared/VocabularyLearningStore.swift */,
+				A20000000000000000000023 /* Shared/VocabularyWordDetail.swift */,
 				A2000000000000000000000B /* Shared/PronunciationIntent.swift */,
-				A20000000000000000000012 /* VocabularyNotifications.swift */,
-				A20000000000000000000011 /* VocabularyExtraExamples.swift */,
-				A20000000000000000000010 /* VocabularySchedule.swift */,
+				A20000000000000000000012 /* Shared/VocabularyNotifications.swift */,
+				A20000000000000000000011 /* Shared/VocabularyExtraExamples.swift */,
+				A20000000000000000000010 /* Shared/VocabularySchedule.swift */,
 			);
 			name = Shared;
 			sourceTree = "<group>";
@@ -240,22 +240,22 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000040 /* SentenceGame.swift in Sources */,
-				A10000000000000000000041 /* SentenceAudio.swift in Sources */,
-				A10000000000000000000042 /* SentenceStudioView.swift in Sources */,
+				A10000000000000000000040 /* App/SentenceGame.swift in Sources */,
+				A10000000000000000000041 /* App/SentenceAudio.swift in Sources */,
+				A10000000000000000000042 /* App/SentenceStudioView.swift in Sources */,
 				A10000000000000000000001 /* App/VocabularyWidgetApp.swift in Sources */,
 				A10000000000000000000002 /* App/TopicPickerView.swift in Sources */,
-				A10000000000000000000030 /* VocabularyScheduleSettingsView.swift in Sources */,
-				A10000000000000000000031 /* VocabularyLearningStore.swift in Sources */,
-				A10000000000000000000032 /* VocabularyLearningView.swift in Sources */,
-				A10000000000000000000033 /* VocabularyWordDetail.swift in Sources */,
-				A10000000000000000000035 /* VocabularyWordDetailView.swift in Sources */,
+				A10000000000000000000030 /* App/VocabularyScheduleSettingsView.swift in Sources */,
+				A10000000000000000000031 /* Shared/VocabularyLearningStore.swift in Sources */,
+				A10000000000000000000032 /* App/VocabularyLearningView.swift in Sources */,
+				A10000000000000000000033 /* Shared/VocabularyWordDetail.swift in Sources */,
+				A10000000000000000000035 /* App/VocabularyWordDetailView.swift in Sources */,
 				A10000000000000000000003 /* Shared/VocabularyData.swift in Sources */,
 				A10000000000000000000004 /* Shared/WidgetProgressStore.swift in Sources */,
 				A10000000000000000000009 /* Shared/PronunciationIntent.swift in Sources */,
-				A10000000000000000000024 /* VocabularyNotifications.swift in Sources */,
-				A10000000000000000000022 /* VocabularyExtraExamples.swift in Sources */,
-				A10000000000000000000020 /* VocabularySchedule.swift in Sources */,
+				A10000000000000000000024 /* Shared/VocabularyNotifications.swift in Sources */,
+				A10000000000000000000022 /* Shared/VocabularyExtraExamples.swift in Sources */,
+				A10000000000000000000020 /* Shared/VocabularySchedule.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,14 +264,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000005 /* Widget/VocabularyWidget.swift in Sources */,
-				A10000000000000000000036 /* VocabularyLearningStore.swift in Sources */,
-				A10000000000000000000034 /* VocabularyWordDetail.swift in Sources */,
+				A10000000000000000000036 /* Shared/VocabularyLearningStore.swift in Sources */,
+				A10000000000000000000034 /* Shared/VocabularyWordDetail.swift in Sources */,
 				A10000000000000000000006 /* Shared/VocabularyData.swift in Sources */,
 				A10000000000000000000007 /* Shared/WidgetProgressStore.swift in Sources */,
 				A1000000000000000000000A /* Shared/PronunciationIntent.swift in Sources */,
-				A10000000000000000000025 /* VocabularyNotifications.swift in Sources */,
-				A10000000000000000000023 /* VocabularyExtraExamples.swift in Sources */,
-				A10000000000000000000021 /* VocabularySchedule.swift in Sources */,
+				A10000000000000000000025 /* Shared/VocabularyNotifications.swift in Sources */,
+				A10000000000000000000023 /* Shared/VocabularyExtraExamples.swift in Sources */,
+				A10000000000000000000021 /* Shared/VocabularySchedule.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -317,14 +317,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PD2729ZJNT;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Vocabulary Widget";
 				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vocabulary Widget";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 2026.11.7;
+				MARKETING_VERSION = 2026.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.phanquocviet.VocabularyWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_PROCESS_DIAGNOSTICS";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -337,14 +337,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PD2729ZJNT;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Vocabulary Widget";
 				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vocabulary Widget";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 2026.11.7;
+				MARKETING_VERSION = 2026.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.phanquocviet.VocabularyWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_PROCESS_DIAGNOSTICS";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -360,7 +360,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 2026.11.7;
+				MARKETING_VERSION = 2026.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.phanquocviet.VocabularyWidget.WidgetKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -380,7 +380,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 2026.11.7;
+				MARKETING_VERSION = 2026.11.29;
 				PRODUCT_BUNDLE_IDENTIFIER = com.phanquocviet.VocabularyWidget.WidgetKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
