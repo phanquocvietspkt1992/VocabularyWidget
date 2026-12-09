@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { deviceAvailability, legacyEvidenceWarning, mergeDeploymentHistory, nextBuildNumber, parseLegacyDeployment } from "./server.mjs";
+import { deploymentBuildIdDate, deviceAvailability, legacyEvidenceWarning, mergeDeploymentHistory, nextBuildNumber, parseLegacyDeployment } from "./server.mjs";
 
 test("same-day deployment increments only the last successful counter", () => {
   assert.equal(nextBuildNumber("2026.11.15", { date: "2026.11.15", buildNumber: 1 }), 2);
@@ -8,6 +8,11 @@ test("same-day deployment increments only the last successful counter", () => {
 
 test("a new local day starts at build one", () => {
   assert.equal(nextBuildNumber("2026.11.16", { date: "2026.11.15", buildNumber: 1 }), 1);
+});
+
+test("build IDs use an eight-digit zero-padded local date", () => {
+  assert.equal(deploymentBuildIdDate("2026.12.9"), "20261209");
+  assert.equal(deploymentBuildIdDate("2026.1.2"), "20260102");
 });
 
 test("legacy successful deployment requires and extracts its evidence directory", () => {

@@ -104,6 +104,11 @@ export function nextBuildNumber(today, lastDeployment) {
   return buildNumber + 1;
 }
 
+export function deploymentBuildIdDate(value) {
+  const { year, month, day } = dateParts(value);
+  return `${year}${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}`;
+}
+
 export function parseLegacyDeployment(skillText) {
   const lines = skillText.split(/\r?\n/).filter((line) => line.includes("Successful physical deployment:"));
   const line = lines.at(-1);
@@ -343,7 +348,7 @@ async function buildApp() {
   const state = await inspectPreflight();
   const { marketingVersion, buildNumber } = state.nextVersion;
   await mkdir(BUILD_ROOT, { recursive: true });
-  const buildDirectory = await mkdtemp(path.join(BUILD_ROOT, `iphone-${state.date.date.replaceAll(".", "")}-`));
+  const buildDirectory = await mkdtemp(path.join(BUILD_ROOT, `iphone-${deploymentBuildIdDate(state.date.date)}-`));
   const buildId = path.basename(buildDirectory);
   const derivedDataPath = path.join(buildDirectory, "derived-data");
   const logPath = path.join(buildDirectory, "xcodebuild.log");
